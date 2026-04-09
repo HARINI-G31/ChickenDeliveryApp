@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Price Management | Digital Epicurean</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#7c2e00",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#351000",
+                        "surface-container-low": "#f3f4f3",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1c",
+                        "tertiary-fixed-dim": "#a6d47e",
+                        "surface-tint": "#4d6453",
+                        "surface-dim": "#d9dad9",
+                        "on-tertiary-fixed": "#0c2000",
+                        "secondary": "#a23f00",
+                        "tertiary": "#0a1b00",
+                        "tertiary-fixed": "#c2f198",
+                        "surface-variant": "#e1e3e2",
+                        "on-error": "#ffffff",
+                        "primary": "#061b0e",
+                        "surface-container-highest": "#e1e3e2",
+                        "outline": "#737973",
+                        "on-surface": "#191c1c",
+                        "inverse-on-surface": "#f0f1f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fc7127",
+                        "on-tertiary-fixed-variant": "#2b5008",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1b3022",
+                        "on-tertiary-container": "#749f50",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b4cdb8",
+                        "secondary-fixed": "#ffdbcd",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "outline-variant": "#c3c8c1",
+                        "on-secondary-container": "#5c2000",
+                        "secondary-fixed-dim": "#ffb595",
+                        "surface-container": "#edeeed",
+                        "surface-container-high": "#e7e8e7",
+                        "on-surface-variant": "#434843",
+                        "surface": "#f9f9f8",
+                        "background": "#f9f9f8",
+                        "tertiary-container": "#173200",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "on-primary-fixed": "#0b2013",
+                        "inverse-surface": "#2e3131",
+                        "on-primary-container": "#819986",
+                        "primary-fixed": "#d0e9d4",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9f8"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f9f9f8;
+        }
+
+        .serif-italic {
+            font-family: 'Newsreader', serif;
+            font-style: italic;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full flex justify-between items-center px-8 py-4 z-50 bg-[#f9f9f8]/80 backdrop-blur-md">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary cursor-pointer lg:hidden"
+                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">menu</span>
+            <h1 class="font-serif text-2xl italic tracking-tight text-[#061b0e]">Digital Epicurean</h1>
+        </div>
+        <div class="flex items-center gap-6">
+            <nav class="hidden md:flex gap-8">
+                <a class="text-[#061b0e]/80 font-medium hover:text-[#a23f00] transition-all duration-300 ease-in-out"
+                    href="{{ url_for('admin_dashboard') }}">Inventory Management</a>
+                <a class="text-[#a23f00] font-semibold border-b-2 border-[#a23f00] pb-1 transition-all duration-300 ease-in-out"
+                    href="{{ url_for('admin_prices') }}">Price Management</a>
+            </nav>
+            <a href="{{ url_for('admin_logout') }}"
+                class="text-[#061b0e] hover:text-[#a23f00] flex items-center transition-colors" title="Logout">
+                <span class="material-symbols-outlined cursor-pointer">logout</span>
+            </a>
+        </div>
+    </header>
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-full w-80 z-40 py-6 bg-[#f9f9f8] hidden lg:flex flex-col border-r border-outline-variant/20 pt-24">
+        <div class="px-8 mb-8 flex items-center gap-4">
+            <div
+                class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center text-xl text-primary font-bold shadow-sm border border-secondary/20">
+                A
+            </div>
+            <div>
+                <p class="font-headline text-lg font-bold text-[#061b0e]">System Administrator</p>
+                <p class="font-label text-xs tracking-wider opacity-60 uppercase">Global Access</p>
+            </div>
+        </div>
+        <nav class="flex flex-col gap-2">
+            <a class="text-[#061b0e]/60 mx-2 px-4 py-3 flex items-center gap-3 hover:bg-[#f3f4f3] rounded-xl transition-colors"
+                href="{{ url_for('admin_dashboard') }}">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-label tracking-wide">Inventory Management</span>
+            </a>
+            <a class="bg-[#a23f00] text-white rounded-xl mx-2 px-4 py-3 flex items-center gap-3 translate-x-1 transition-transform shadow-lg shadow-secondary/20"
+                href="{{ url_for('admin_prices') }}">
+                <span class="material-symbols-outlined" data-icon="payments">payments</span>
+                <span class="font-label tracking-wide">Price Management</span>
+            </a>
+            <a class="text-[#061b0e]/60 mx-2 px-4 py-3 flex items-center gap-3 hover:bg-[#f3f4f3] rounded-xl transition-colors mt-auto border-t border-outline-variant/20 pt-4"
+                href="{{ url_for('admin_logout') }}">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                <span class="font-label tracking-wide text-danger">Logout Session</span>
+            </a>
+        </nav>
+    </aside>
+    <!-- Mobile Dropdown Menu (Hidden by default) -->
+    <nav id="mobile-menu"
+        class="hidden fixed top-16 left-0 w-full bg-white shadow-xl z-50 flex-col py-4 border-t border-outline-variant/20 lg:hidden">
+        <a class="px-8 py-3 font-medium text-[#061b0e]/80 hover:bg-surface-container transition-colors flex items-center gap-3"
+            href="{{ url_for('admin_dashboard') }}">
+            <span class="material-symbols-outlined">inventory_2</span> Inventory
+        </a>
+        <a class="px-8 py-3 font-medium text-[#a23f00] bg-secondary/5 transition-colors flex items-center gap-3"
+            href="{{ url_for('admin_prices') }}">
+            <span class="material-symbols-outlined">payments</span> Prices
+        </a>
+    </nav>
+
+    <!-- Main Content Canvas -->
+    <main class="lg:ml-80 pt-28 pb-20 px-6 md:px-12">
+        <header class="mb-12">
+            <h2 class="font-headline text-4xl md:text-5xl text-primary mb-2">Artisanal Price Control</h2>
+            <p class="font-body text-on-surface-variant max-w-2xl text-lg">Adjust seasonal market rates for premium
+                poultry livestock. Pricing changes reflect across the digital boutique immediately.</p>
+        </header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="space-y-2 mb-8 w-full max-w-4xl mx-auto">
+            {% for category, message in messages %}
+            <div
+                class="p-4 rounded-xl text-sm font-semibold flex items-center gap-2 {% if category == 'error' %}bg-error-container text-on-error-container{% else %}bg-tertiary-fixed text-on-tertiary-fixed{% endif %}">
+                <span class="material-symbols-outlined">info</span> {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        <form action="{{ url_for('admin_prices') }}" method="POST">
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Broiler Chicken Card -->
+                <div
+                    class="bg-surface-container-lowest rounded-xl p-6 transition-all duration-300 hover:bg-surface-container-low group">
+                    <div class="aspect-video rounded-lg overflow-hidden mb-6 relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="close-up of raw farm-fresh organic broiler chicken breasts on a dark slate background with a sprig of rosemary"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAejLHlsZxjKJ_vT-M5d4kVSCrz5klXs2gmi6G46FKGvIjO-PtoC5MZkZD9gMGwaD8mE6v7mOMef_kyZ1zW0MgHrN_GXSmLDkVLKYFpG8oEUUJrdkQPvJzTD5RchMekD-sXvt-hdIQBoV9Rx3VN98ZGDk0vLvXYRqgFXJN6jk0kKLXrf7jnkDi3YEL8ViTg5byuvvgOCrqk7K_QsRmjK5qHhNpdgKCJGux10SrhpL5Od1IDQ_XIILBiOUtX4xjfwwtj3JXg_Zj4q9c" />
+                        <div
+                            class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                            Essential</div>
+                    </div>
+                    <h3 class="font-headline text-2xl text-primary mb-1">Broiler Chicken</h3>
+                    <p class="text-sm text-on-surface-variant mb-6 font-body">Tender, sustainably raised birds optimized
+                        for culinary consistency.</p>
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Price
+                            per Kilogram</label>
+                        <div class="flex items-center gap-3">
+                            <span class="font-headline text-3xl text-secondary">₹</span>
+                            <input name="broiler"
+                                class="w-full bg-surface-container-high border-none rounded-lg font-headline text-2xl text-primary focus:ring-2 focus:ring-secondary/20 transition-all font-bold tracking-wider"
+                                step="0.01" type="number" value="{{ prices.get('broiler', 180) }}" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Country Chicken Card -->
+                <div
+                    class="bg-surface-container-lowest rounded-xl p-6 transition-all duration-300 hover:bg-surface-container-low group">
+                    <div class="aspect-video rounded-lg overflow-hidden mb-6 relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="rustic organic whole heritage breed chicken on a wooden table with autumn vegetables in soft focus"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfCA03kKyjPR6Hb2WDKXdwWlhhddsCgE5-dKCciNJ2aACuRcp_7xCt-6cq2zAifznVgYxzkIulUgoeII78tWwIRuwTz8I1W_uxKVqVaLrcm8TElL4L8Ns1cXZJImUw2SNYeOF51rAVBC6ZbZIZ7gRP0W2mB8C_ymcVG9yyChAcm1NaukHM2E6V23_ZX02HCl87eG-qoHlBQmrejAouRQZtEAMhlfPi5pVQiwMZCCM5pznqLQ1HyWqN6vrzHcMwdDslMmVgD6vK5i8" />
+                        <div
+                            class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                            Premium</div>
+                    </div>
+                    <h3 class="font-headline text-2xl text-primary mb-1">Country Chicken</h3>
+                    <p class="text-sm text-on-surface-variant mb-6 font-body">Free-range, slow-grown heritage breeds
+                        with deep, complex flavor profiles.</p>
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Price
+                            per Kilogram</label>
+                        <div class="flex items-center gap-3">
+                            <span class="font-headline text-3xl text-secondary">₹</span>
+                            <input name="country"
+                                class="w-full bg-surface-container-high border-none rounded-lg font-headline text-2xl text-primary focus:ring-2 focus:ring-secondary/20 transition-all font-bold tracking-wider"
+                                step="0.01" type="number" value="{{ prices.get('country', 250) }}" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Skinless Chicken Card -->
+                <div
+                    class="bg-surface-container-lowest rounded-xl p-6 transition-all duration-300 hover:bg-surface-container-low group">
+                    <div class="aspect-video rounded-lg overflow-hidden mb-6 relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="clean cut skinless chicken thighs on a white marble surface with light natural window lighting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRIE6V96-sv9FoGmWk6t69szd369hb_HQ6SWX8RlHZfZs8U3ftzBcQLGloWHGIC41Nq2VnwlfdkQklGGCxhbgcauhwOacSCQ7hydOGTq8M2-ptMMMctfjeJdk-TKS8GJBWlKYRtv7BhmmHfeBsi8p9OYO-j9RYUQp8rTyZvY9wGvJDB326GVW9EhZ4byKErUQb3nZEflipsm6q5N9JwkYvBHTFsLChG4zgbH867kE_0s1DWu49u8uHMUv5X7F7DnFPJZhA1yfRHws" />
+                        <div
+                            class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                            Specialty</div>
+                    </div>
+                    <h3 class="font-headline text-2xl text-primary mb-1">Skinless Fillet</h3>
+                    <p class="text-sm text-on-surface-variant mb-6 font-body">Hand-trimmed, lean cuts prepared for the
+                        health-conscious epicurean.</p>
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Price
+                            per Kilogram</label>
+                        <div class="flex items-center gap-3">
+                            <span class="font-headline text-3xl text-secondary">₹</span>
+                            <input name="skinless"
+                                class="w-full bg-surface-container-high border-none rounded-lg font-headline text-2xl text-primary focus:ring-2 focus:ring-secondary/20 transition-all font-bold tracking-wider"
+                                step="0.01" type="number" value="{{ prices.get('skinless', 200) }}" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Global Update Action -->
+            <div
+                class="mt-16 flex flex-col items-center justify-center p-12 bg-surface-container rounded-3xl text-center">
+                <h4 class="font-headline text-3xl text-primary mb-4">Finalize Seasonal Rates</h4>
+                <p class="font-body text-on-surface-variant max-w-lg mb-8">Updates will be synced across the inventory
+                    and consumer storefront. Live stock levels will remain unaffected.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button type="submit"
+                        class="px-10 py-4 bg-primary text-on-primary rounded-xl font-body font-bold hover:bg-primary/90 transition-all active:scale-95 flex items-center gap-2">
+                        <span class="material-symbols-outlined">save</span>
+                        Update All Prices
+                    </button>
+                    <button type="reset"
+                        class="px-10 py-4 border-2 border-primary/10 text-primary rounded-xl font-body font-bold hover:bg-surface-container-high transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined">restart_alt</span>
+                        Undo Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="w-full flex flex-col items-center text-center px-6 gap-8 bg-[#0a1b0e] text-[#f9f9f8] mt-24 border-t border-[#f9f9f8]/10 pt-12 pb-8">
+        <h5 class="font-serif text-lg italic text-[#f9f9f8]">Digital Epicurean</h5>
+        <p class="font-body font-light text-sm opacity-60">© 2024 Digital Epicurean. Responsibly Raised, Exceptionally
+            Delivered.</p>
+    </footer>
+</body>
+
+</html>

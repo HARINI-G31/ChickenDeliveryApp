@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Order Confirmed | Digital Epicurean</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#7c2e00",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#351000",
+                        "surface-container-low": "#f3f4f3",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1c",
+                        "tertiary-fixed-dim": "#a6d47e",
+                        "surface-tint": "#4d6453",
+                        "surface-dim": "#d9dad9",
+                        "on-tertiary-fixed": "#0c2000",
+                        "secondary": "#a23f00",
+                        "tertiary": "#0a1b00",
+                        "tertiary-fixed": "#c2f198",
+                        "surface-variant": "#e1e3e2",
+                        "on-error": "#ffffff",
+                        "primary": "#061b0e",
+                        "surface-container-highest": "#e1e3e2",
+                        "outline": "#737973",
+                        "on-surface": "#191c1c",
+                        "inverse-on-surface": "#f0f1f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fc7127",
+                        "on-tertiary-fixed-variant": "#2b5008",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1b3022",
+                        "on-tertiary-container": "#749f50",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b4cdb8",
+                        "secondary-fixed": "#ffdbcd",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "outline-variant": "#c3c8c1",
+                        "on-secondary-container": "#5c2000",
+                        "secondary-fixed-dim": "#ffb595",
+                        "surface-container": "#edeeed",
+                        "surface-container-high": "#e7e8e7",
+                        "on-surface-variant": "#434843",
+                        "surface": "#f9f9f8",
+                        "background": "#f9f9f8",
+                        "tertiary-container": "#173200",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "on-primary-fixed": "#0b2013",
+                        "inverse-surface": "#2e3131",
+                        "on-primary-container": "#819986",
+                        "primary-fixed": "#d0e9d4",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9f8"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Newsreader', serif;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface selection:bg-secondary/30">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full flex justify-between items-center px-8 py-4 z-50 bg-[#f9f9f8]/80 backdrop-blur-md">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+            <span class="font-serif text-2xl italic tracking-tight text-[#061b0e]">Digital Epicurean</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <nav class="hidden md:flex gap-8">
+                <a class="text-[#061b0e]/80 font-medium hover:text-[#a23f00] transition-all duration-300 ease-in-out"
+                    href="{{ url_for('home') }}">The Sourcing Philosophy</a>
+                <a class="text-[#061b0e]/80 font-medium hover:text-[#a23f00] transition-all duration-300 ease-in-out"
+                    href="{{ url_for('menu') }}">Collections</a>
+            </nav>
+            <span class="material-symbols-outlined text-primary cursor-pointer">shopping_basket</span>
+        </div>
+    </header>
+    <main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <!-- Success Hero Section -->
+        <div class="flex flex-col items-center text-center mb-16">
+            <div class="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center mb-8">
+                <span class="material-symbols-outlined text-primary text-4xl" data-weight="fill"
+                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-headline italic text-primary mb-6">A Culinary Journey Begins</h1>
+            <p class="text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+                Thank you for choosing Digital Epicurean. Your selection of responsibly raised poultry is being prepared
+                with artisanal care at our estate.
+            </p>
+        </div>
+        <!-- Order Details Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+            <!-- Order Status Card -->
+            <div
+                class="md:col-span-2 bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between min-h-[300px]">
+                <div>
+                    <span class="text-sm font-label uppercase tracking-widest text-secondary mb-4 block">Confirmation
+                        Details</span>
+                    <h2 class="text-3xl font-headline italic text-primary mb-2">Order #DE-{{ order_id }}</h2>
+                    <p class="text-on-surface-variant mb-8">Confirmed for {{ customer_name }}</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+                    <div class="space-y-1">
+                        <p class="text-sm text-on-surface-variant font-medium">Estimated Arrival</p>
+                        <p class="text-2xl font-headline text-primary">Typically Within 24-48 Hours</p>
+                        <p class="text-sm text-on-surface-variant italic">Hand-delivered in temperature-controlled
+                            packaging.</p>
+                    </div>
+                    <button
+                        class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label font-semibold hover:bg-primary/90 transition-all flex items-center gap-2 group">
+                        Track Delivery
+                        <span
+                            class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Atmosphere Image Card -->
+            <div class="relative overflow-hidden rounded-xl h-full min-h-[300px]">
+                <img alt="Artisanal Kitchen Scene" class="absolute inset-0 w-full h-full object-cover"
+                    data-alt="Close-up of fresh herbs and a rustic kitchen counter with soft morning sunlight streaming through a window onto organic ingredients."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS-PRhUcJvNTwHPmPLVAGcLf5LLhGYelSFdUEycIVZzDoir67blZMxmlN_B_HkayyAH2Fv2DcgegrcKYUA6gw7ce4dbLfoA8PvGwK9iN7O97T9O5FNPOAsjSHtpnPQnMCRPhlMpraYuO3geqDWnByojXs6Q80eUram_Ag4afUlPHtswg3bEq0W_1FrG48D2UbDmeWJJSEi6HQA4wpaytzydKjWw_NTBs1ZifGuzZV80w2cLUVJvVqOTsJ62KQBY6yWEo2vgyN6XEw" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-8">
+                    <p class="text-white/90 font-headline italic text-lg leading-snug">
+                        "Nature’s finest, prepared for the discerning palate."
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Summary Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-outline-variant/20 pt-16">
+            <div class="space-y-4">
+                <h3 class="text-xl font-headline text-primary">The Delivery Promise</h3>
+                <p class="text-on-surface-variant leading-relaxed">
+                    Our logistics partner specializes in gourmet transport. Your order will remain at a consistent 36°F
+                    from our cellar to your doorstep.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h3 class="text-xl font-headline text-primary">Sourcing Integrity</h3>
+                <p class="text-on-surface-variant leading-relaxed">
+                    Every bird in this order comes from our Heritage flock, pasture-raised and fed a non-GMO, organic
+                    diet enriched with local forage.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h3 class="text-xl font-headline text-primary">Estate Support</h3>
+                <p class="text-on-surface-variant leading-relaxed">
+                    Have questions about preparation or delivery? Our Concierge is available at <span
+                        class="text-secondary font-medium">concierge@digitalepicurean.com</span>
+                </p>
+            </div>
+        </div>
+        <!-- Return Home CTA -->
+        <div class="mt-24 flex flex-col items-center">
+            <a class="group text-primary font-label font-bold flex items-center gap-3 py-4 px-12 rounded-full border border-primary/10 hover:bg-surface-container-low transition-all"
+                href="{{ url_for('home') }}">
+                <span
+                    class="material-symbols-outlined text-primary group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                Return Home
+            </a>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="w-full flex flex-col items-center text-center px-6 gap-8 bg-[#0a1b0e] mt-24 border-t border-[#f9f9f8]/10 pt-12 pb-8">
+        <div class="font-serif text-lg italic text-[#f9f9f8]">Digital Epicurean</div>
+        <div class="flex flex-wrap justify-center gap-8">
+            <a class="text-[#f9f9f8]/60 hover:text-[#f9f9f8] underline decoration-[#a23f00] underline-offset-4 transition-all duration-200"
+                href="{{ url_for('home') }}">The Sourcing Philosophy</a>
+            <a class="text-[#f9f9f8]/60 hover:text-[#f9f9f8] underline decoration-[#a23f00] underline-offset-4 transition-all duration-200"
+                href="{{ url_for('admin_login') }}">Member Log-in</a>
+            <a class="text-[#f9f9f8]/60 hover:text-[#f9f9f8] underline decoration-[#a23f00] underline-offset-4 transition-all duration-200"
+                href="#">Privacy Policy</a>
+            <a class="text-[#f9f9f8]/60 hover:text-[#f9f9f8] underline decoration-[#a23f00] underline-offset-4 transition-all duration-200"
+                href="#">Contact Concierge</a>
+        </div>
+        <p class="text-[#f9f9f8]/40 text-sm font-body light max-w-md">
+            © 2024 Digital Epicurean. Responsibly Raised, Exceptionally Delivered.
+        </p>
+    </footer>
+</body>
+
+</html>

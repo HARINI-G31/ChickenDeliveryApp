@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#7c2e00",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "inverse-primary": "#b4cdb8",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#0b2013",
+                        "surface-dim": "#d9dad9",
+                        "secondary-container": "#fc7127",
+                        "secondary-fixed-dim": "#ffb595",
+                        "tertiary-fixed-dim": "#a6d47e",
+                        "surface-container-high": "#e7e8e7",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f9f9f8",
+                        "surface-variant": "#e1e3e2",
+                        "on-surface": "#191c1c",
+                        "outline-variant": "#c3c8c1",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#2b5008",
+                        "inverse-on-surface": "#f0f1f0",
+                        "tertiary-fixed": "#c2f198",
+                        "secondary-fixed": "#ffdbcd",
+                        "surface-container": "#edeeed",
+                        "surface-container-low": "#f3f4f3",
+                        "surface-container-highest": "#e1e3e2",
+                        "outline": "#737973",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#a23f00",
+                        "on-tertiary-fixed": "#0c2000",
+                        "on-tertiary-container": "#749f50",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "on-surface-variant": "#434843",
+                        "surface-tint": "#4d6453",
+                        "primary-container": "#1b3022",
+                        "surface": "#f9f9f8",
+                        "on-secondary-fixed": "#351000",
+                        "surface-bright": "#f9f9f8",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#819986",
+                        "tertiary-container": "#173200",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1c",
+                        "primary-fixed": "#d0e9d4",
+                        "inverse-surface": "#2e3131",
+                        "on-secondary-container": "#5c2000",
+                        "primary": "#061b0e",
+                        "tertiary": "#0a1b00"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .font-newsreader {
+            font-family: 'Newsreader', serif;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+    <!-- TopAppBar -->
+    <header
+        class="bg-[#f9f9f8]/80 dark:bg-[#061b0e]/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-[#061b0e]/5 flex justify-between items-center px-6 py-4 w-full">
+        <div class="flex items-center gap-3">
+            <span
+                class="material-symbols-outlined text-[#061b0e] dark:text-[#f9f9f8] hover:opacity-80 transition-opacity cursor-pointer"
+                data-icon="location_on">location_on</span>
+            <span class="font-newsreader font-bold text-[#061b0e] dark:text-[#f9f9f8] tracking-tighter text-xl">The
+                Digital Epicurean</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+            <a class="text-[#a23f00] font-newsreader italic text-xl tracking-tight transition-opacity hover:opacity-80"
+                href="{{ url_for('home') }}">Home</a>
+            <a class="text-[#061b0e]/60 dark:text-[#f9f9f8]/60 font-newsreader italic text-xl tracking-tight transition-opacity hover:opacity-80"
+                href="{{ url_for('menu') }}">Menu</a>
+            <a class="text-[#061b0e]/60 dark:text-[#f9f9f8]/60 font-newsreader italic text-xl tracking-tight transition-opacity hover:opacity-80"
+                href="{{ url_for('order') }}">Cart</a>
+            <a class="text-[#061b0e]/60 dark:text-[#f9f9f8]/60 font-newsreader italic text-xl tracking-tight transition-opacity hover:opacity-80"
+                href="{{ url_for('admin_login') }}">Account</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <span
+                class="material-symbols-outlined text-[#061b0e] dark:text-[#f9f9f8] hover:opacity-80 transition-opacity cursor-pointer"
+                data-icon="shopping_bag">shopping_bag</span>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[751px] flex items-center overflow-hidden px-6 lg:px-24">
+            <div class="absolute inset-0 z-0">
+                <img alt="Gourmet roasted chicken" class="w-full h-full object-cover"
+                    data-alt="Exquisite close-up of a perfectly roasted whole organic chicken with crispy golden skin, garnished with fresh rosemary and sea salt on a dark stone platter."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKKC62Mx-uy1AOPiPPeirnB8b55HNZNLnJVRicgdhFtAbpQPitvcN8d7DAlWAeYffUq9fdWxeLvlbdSz_MfdnLmD4ZeMxN3jr9HYeIGy8sUQZGyq7JF5e8VF4QtkDLj-bSCzhmtCvo4wF5l2Cd8tNEGX_cxwpKqkNuopymMBdyYVoxxXe9VwCNnOUvjfFJn7NsjssaRFL5ZsJSfWq4F4_00XyMS9YCaDG65Oj9OxgWdq4Y6DMSOMsA7xLLJGUrzWEweZxERncg54Y" />
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-2xl space-y-8 py-20">
+                <div class="space-y-4">
+                    <span
+                        class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold uppercase tracking-[0.2em]">Premium
+                        Quality</span>
+                    <h1 class="text-6xl md:text-8xl font-headline font-bold text-primary tracking-tight leading-[0.9]">
+                        Freshly Sourced, <br />
+                        <span class="italic font-normal">Delivered to Your Door.</span>
+                    </h1>
+                    <p class="text-xl text-on-surface-variant max-w-lg leading-relaxed">
+                        Order premium quality poultry from our selected local farms, hand-picked for the discerning home
+                        chef.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <a href="{{ url_for('order') }}"
+                        class="w-full sm:w-auto px-10 py-5 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-bold text-lg shadow-lg shadow-secondary/20 transition-all active:scale-95 duration-200 text-center">
+                        Order Now
+                    </a>
+                    <a href="{{ url_for('menu') }}"
+                        class="w-full sm:w-auto px-10 py-5 rounded-xl text-primary font-bold text-lg border-2 border-primary/5 hover:bg-surface-container transition-colors text-center">
+                        View Menu
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Features Bento Grid -->
+        <section class="py-24 px-6 lg:px-24 bg-surface">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="md:col-span-2 bg-surface-container-lowest p-12 rounded-xl flex flex-col justify-between min-h-[400px]">
+                    <div class="max-w-md">
+                        <h2 class="text-4xl font-headline font-bold text-primary mb-6">Our Farm-to-Table Philosophy</h2>
+                        <p class="text-on-surface-variant text-lg">We partner exclusively with independent farmers who
+                            prioritize bird welfare and organic practices, ensuring every cut meets our rigorous
+                            standards for flavor and freshness.</p>
+                    </div>
+                    <div class="flex gap-4 mt-8">
+                        <div
+                            class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full text-sm font-semibold text-primary">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="eco">eco</span>
+                            100% Organic
+                        </div>
+                        <div
+                            class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full text-sm font-semibold text-primary">
+                            <span class="material-symbols-outlined text-secondary text-lg"
+                                data-icon="verified">verified</span>
+                            No Antibiotics
+                        </div>
+                    </div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden min-h-[400px]">
+                    <img alt="Farm fresh poultry" class="absolute inset-0 w-full h-full object-cover"
+                        data-alt="Lush green meadow at dawn on an organic farm, soft sunlight filtering through misty trees, representing a clean and natural environment."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb4qDM6yxDKqz-VXu1PFd7UUh2ZC7qyWIKb9IY4mux89JPybGmig-wq6kX80egFv1Frh-R5pUK3X-t48S-71tCnEAIaGG_DFgYpSrepGpsPbp9m4CxEGjbFMLoFquWUVT0FhTfidjEbHWY5NBwHVCEuClR8H1h2QuQdZT71lp-nGRiYcxDcs2hFyR23TzIBoYBh2nwzonTA7HRnr3jDsuviVJ-3i1qhuDbmY3CT9S-RKGHVLa3j6ig-aIQ1rm1GseaRZYnFaThjIs" />
+                    <div class="absolute inset-0 bg-primary/20 p-8 flex flex-col justify-end text-white">
+                        <p class="font-headline italic text-2xl">"The difference is in the soil and the soul of the
+                            farm."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- We Deliver To Section -->
+        <section class="py-24 px-6 lg:px-24 bg-surface-container-low">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-5xl font-headline font-bold text-primary">We Deliver To</h2>
+                <p class="text-on-surface-variant text-lg">Bringing the finest artisanal poultry to the most vibrant
+                    neighborhoods in the region.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Delivery Location Card 1 -->
+                <div
+                    class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center transition-all hover:bg-primary hover:text-white cursor-default">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-white/10">
+                        <span class="material-symbols-outlined text-secondary group-hover:text-secondary-fixed"
+                            data-icon="location_city">location_city</span>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">Pattiveeranpatti</span>
+                </div>
+                <!-- Delivery Location Card 2 -->
+                <div
+                    class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center transition-all hover:bg-primary hover:text-white cursor-default">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-white/10">
+                        <span class="material-symbols-outlined text-secondary group-hover:text-secondary-fixed"
+                            data-icon="park">park</span>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">Ayyampalayam</span>
+                </div>
+                <!-- Delivery Location Card 3 -->
+                <div
+                    class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center transition-all hover:bg-primary hover:text-white cursor-default">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-white/10">
+                        <span class="material-symbols-outlined text-secondary group-hover:text-secondary-fixed"
+                            data-icon="water">water</span>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">Vadipatti</span>
+                </div>
+                <!-- Delivery Location Card 4 -->
+                <div
+                    class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center transition-all hover:bg-primary hover:text-white cursor-default">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-white/10">
+                        <span class="material-symbols-outlined text-secondary group-hover:text-secondary-fixed"
+                            data-icon="home_work">home_work</span>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">Highlands</span>
+                </div>
+                <!-- Delivery Location Card 5 -->
+                <div
+                    class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center transition-all hover:bg-primary hover:text-white cursor-default">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-white/10">
+                        <span class="material-symbols-outlined text-secondary group-hover:text-secondary-fixed"
+                            data-icon="cottage">cottage</span>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">Oak Hills</span>
+                </div>
+                <!-- Delivery Location Card 6 -->
+                <div
+                    class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center transition-all hover:bg-primary hover:text-white cursor-default">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-white/10">
+                        <span class="material-symbols-outlined text-secondary group-hover:text-secondary-fixed"
+                            data-icon="apartment">apartment</span>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">Old Port</span>
+                </div>
+            </div>
+        </section>
+        <!-- Product Preview Slider Section -->
+        <section class="py-24 px-6 lg:px-24 overflow-hidden">
+            <div class="flex justify-between items-end mb-12">
+                <div class="space-y-4">
+                    <h2 class="text-5xl font-headline font-bold text-primary">The Butcher's Selection</h2>
+                    <p class="text-on-surface-variant max-w-md">Our most requested cuts, processed daily and delivered
+                        chilled to your doorstep.</p>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <button
+                        class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <button
+                        class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex gap-8 pb-8 overflow-x-auto snap-x no-scrollbar">
+                <!-- Product Card 1 -->
+                <div
+                    class="min-w-[320px] bg-surface-container-lowest rounded-xl overflow-hidden snap-start transition-all hover:shadow-xl hover:shadow-primary/5">
+                    <img alt="Chicken Breasts" class="w-full h-64 object-cover"
+                        data-alt="Two raw organic chicken breasts presented on a wooden board with peppercorns and a sprig of thyme, soft natural lighting."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0KERWLVWMiAzsV9xQIcev8r3N1KKCbbEExZBN_TSmmOljGzSg2StIDqaTQIgtJOKV9RZ6OLDtAece9RhoNZ6Gk3UJ9sVSXid1VfL5eMS0xgtCWtv4rL5LTNUgJQ4xXDYvzK1GjbvNJbnXjakVGtFe6Wxvzwtx3YN41SgsJBiHBZznkWoVwhds-hKCL3RA4y4Gos3hqQq3fRL3LHvd4vQ__5lgupJtl4zhKulDCvD33RBvXBex_tkNowStyoh7Ov0r9NNxxs0LfXE" />
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold font-manrope">Skinless Chicken</h3>
+                            <span class="text-xl font-headline font-bold text-secondary">₹200 / kg</span>
+                        </div>
+                        <p class="text-sm text-on-surface-variant line-clamp-2">Perfectly tender and lean, premium cut.
+                        </p>
+                        <a href="{{ url_for('order') }}"
+                            class="block text-center w-full py-3 rounded-lg bg-surface-container text-primary font-bold hover:bg-primary hover:text-white transition-colors">Add
+                            to Cart</a>
+                    </div>
+                </div>
+                <!-- Product Card 2 -->
+                <div
+                    class="min-w-[320px] bg-surface-container-lowest rounded-xl overflow-hidden snap-start transition-all hover:shadow-xl hover:shadow-primary/5">
+                    <img alt="Chicken Thighs" class="w-full h-64 object-cover"
+                        data-alt="Succulent raw chicken thighs with skin on, arranged on dark butcher paper with garlic cloves and coarse sea salt."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiExwDIC-xRnkCXIXc8bm2Mj_Bwr5J3tAWB_glYsSM_1bHRYXYzPfJk1L0wnEvk8ZSYuAj9KdrtIymGv5vIQq-K2Ay6YWSa1FmSMIMJK7y9nxm3ReAnBaq20RZvOaJ5w4PhAMI_iLUZkFXu3sctnJVnjSYplwRvhsZd7cJYEIjAHRGLtOhilUc-8UGK2OiuvIwACg6bgG3wVXqKa8f7Z1TevhHyAKtQM8ZQLT4oNuuekkVpJ_4E0EtFS49hv3oX269q3snb6e-JUI" />
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold font-manrope">Broiler Chicken</h3>
+                            <span class="text-xl font-headline font-bold text-secondary">₹180 / kg</span>
+                        </div>
+                        <p class="text-sm text-on-surface-variant line-clamp-2">Bone-in, skin-on for maximum flavor and
+                            juiciness in every bite.</p>
+                        <a href="{{ url_for('order') }}"
+                            class="block text-center w-full py-3 rounded-lg bg-surface-container text-primary font-bold hover:bg-primary hover:text-white transition-colors">Add
+                            to Cart</a>
+                    </div>
+                </div>
+                <!-- Product Card 3 -->
+                <div
+                    class="min-w-[320px] bg-surface-container-lowest rounded-xl overflow-hidden snap-start transition-all hover:shadow-xl hover:shadow-primary/5">
+                    <img alt="Whole Chicken" class="w-full h-64 object-cover"
+                        data-alt="A whole fresh heritage chicken placed on a bed of fresh herbs and lemon slices, artisanal food styling."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYLw82DP_TpwZeB4ClQTeCF-Ew8IA2EpTQaMzf4lVh_wztKnTJIGHK9vjWcfvZcNZus9IAgLR04XGMvc1EZRY04H02ngEazuxYyehYWNSmkZZFTBCUP4vf7PBNVjlye7eLEOzocjBfdTvlmboGygygsPDifKf44TXDwes9ZQk9nWWn1SMSKHaCAMNC7gEDOY9_E99jRWuJftahF6dJNoH3ArDzQSZJ9PQf148dMneNtnz_1UR6DhY3Mf4-HZ0uu7tlH3T95eV4P1E" />
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold font-manrope">Country Chicken</h3>
+                            <span class="text-xl font-headline font-bold text-secondary">₹250 / kg</span>
+                        </div>
+                        <p class="text-sm text-on-surface-variant line-clamp-2">Our signature whole bird, authentic
+                            country chicken.</p>
+                        <a href="{{ url_for('order') }}"
+                            class="block text-center w-full py-3 rounded-lg bg-surface-container text-primary font-bold hover:bg-primary hover:text-white transition-colors">Add
+                            to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-20 px-6 lg:px-24">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-white/10">
+            <div class="md:col-span-1 space-y-6">
+                <span class="font-newsreader font-bold text-2xl tracking-tighter">The Digital Epicurean</span>
+                <p class="text-white/60 text-sm leading-relaxed">Defining the standard for high-end poultry delivery
+                    since 2024. Farm-fresh, ethically raised, gourmet quality.</p>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-bold text-lg">Shop</h4>
+                <ul class="space-y-4 text-white/60 text-sm">
+                    <li><a class="hover:text-secondary transition-colors" href="{{ url_for('menu') }}">Our
+                            Collection</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="{{ url_for('menu') }}">Weekly
+                            Specials</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-bold text-lg">Story</h4>
+                <ul class="space-y-4 text-white/60 text-sm">
+                    <li><a class="hover:text-secondary transition-colors" href="#">Our Farmers</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Sustainability</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-bold text-lg">Connect</h4>
+                <div class="flex gap-4">
+                    <span
+                        class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all cursor-pointer">
+                        <span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+                    </span>
+                    <span
+                        class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all cursor-pointer">
+                        <span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-white/40 gap-4">
+            <p>© 2024 The Digital Epicurean. All rights reserved.</p>
+            <div class="flex gap-8">
+                <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <!-- BottomNavBar (Mobile only) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#f9f9f8]/90 dark:bg-[#061b0e]/90 backdrop-blur-md rounded-t-[2rem] z-50 shadow-[0_-4px_20px_rgba(6,27,14,0.05)]">
+        <a class="flex flex-col items-center justify-center text-[#a23f00] bg-[#a23f00]/5 rounded-full px-4 py-1 active:scale-90 duration-300 ease-out transition-colors"
+            href="{{ url_for('home') }}">
+            <span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#061b0e]/40 dark:text-[#f9f9f8]/40 hover:text-[#a23f00] active:scale-90 duration-300 ease-out transition-colors"
+            href="{{ url_for('menu') }}">
+            <span class="material-symbols-outlined text-2xl" data-icon="restaurant_menu">restaurant_menu</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest mt-1">Menu</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#061b0e]/40 dark:text-[#f9f9f8]/40 hover:text-[#a23f00] active:scale-90 duration-300 ease-out transition-colors"
+            href="{{ url_for('order') }}">
+            <span class="material-symbols-outlined text-2xl" data-icon="shopping_cart">shopping_cart</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest mt-1">Cart</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#061b0e]/40 dark:text-[#f9f9f8]/40 hover:text-[#a23f00] active:scale-90 duration-300 ease-out transition-colors"
+            href="{{ url_for('admin_login') }}">
+            <span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest mt-1">Account</span>
+        </a>
+    </nav>
+</body>
+
+</html>

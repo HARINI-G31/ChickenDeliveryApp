@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Digital Epicurean - {{ name }}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#7c2e00",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "inverse-primary": "#b4cdb8",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#0b2013",
+                        "surface-dim": "#d9dad9",
+                        "secondary-container": "#fc7127",
+                        "secondary-fixed-dim": "#ffb595",
+                        "tertiary-fixed-dim": "#a6d47e",
+                        "surface-container-high": "#e7e8e7",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f9f9f8",
+                        "surface-variant": "#e1e3e2",
+                        "on-surface": "#191c1c",
+                        "outline-variant": "#c3c8c1",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#2b5008",
+                        "inverse-on-surface": "#f0f1f0",
+                        "tertiary-fixed": "#c2f198",
+                        "secondary-fixed": "#ffdbcd",
+                        "surface-container": "#edeeed",
+                        "surface-container-low": "#f3f4f3",
+                        "surface-container-highest": "#e1e3e2",
+                        "outline": "#737973",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#a23f00",
+                        "on-tertiary-fixed": "#0c2000",
+                        "on-tertiary-container": "#749f50",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "on-surface-variant": "#434843",
+                        "surface-tint": "#4d6453",
+                        "primary-container": "#1b3022",
+                        "surface": "#f9f9f8",
+                        "on-secondary-fixed": "#351000",
+                        "surface-bright": "#f9f9f8",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#819986",
+                        "tertiary-container": "#173200",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1c",
+                        "primary-fixed": "#d0e9d4",
+                        "inverse-surface": "#2e3131",
+                        "on-secondary-container": "#5c2000",
+                        "primary": "#061b0e",
+                        "tertiary": "#0a1b00"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .font-newsreader {
+            font-family: 'Newsreader', serif;
+        }
+
+        /* Hide number input arrows globally */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-32">
+    <!-- TopAppBar -->
+    <header
+        class="bg-[#f9f9f8]/80 dark:bg-[#061b0e]/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-[#061b0e]/5 flex justify-between items-center px-6 py-4 w-full">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#061b0e] dark:text-[#f9f9f8]"
+                data-icon="location_on">location_on</span>
+            <span class="font-newsreader italic text-xl tracking-tight text-[#061b0e] dark:text-[#f9f9f8]">Farm
+                Fresh</span>
+        </div>
+        <div class="font-newsreader font-bold text-[#061b0e] dark:text-[#f9f9f8] tracking-tighter text-2xl">The Digital
+            Epicurean</div>
+        <div class="flex items-center gap-4">
+            <a href="{{ url_for('order') }}" class="block">
+                <span
+                    class="material-symbols-outlined text-[#061b0e] dark:text-[#f9f9f8] hover:opacity-80 transition-opacity block"
+                    data-icon="shopping_bag">shopping_bag</span>
+            </a>
+        </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-6 pt-8 space-y-12">
+        <!-- Hero Section -->
+        <section class="relative group">
+            <div class="aspect-[4/5] md:aspect-video w-full overflow-hidden rounded-xl shadow-sm">
+                {% if chicken_type == 'country' %}
+                <img alt="{{ name }}"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZw2NkxSkLMDT43deZnx7eLkyoFlA5ec4xTJC2ezdTk-U8dfsFfGOcrU2r3PREeXEZfkwnxDelRxRQ8tY83Ckic5TDZFShg5zSj0omFhi2AM1MgzsrXMYCiyY4gZGQOtB5IoLOjVHoLeIDk-0AVV2idZT4n6YkRwhoeFGB3SJhqCOON6QE6V4sQkjxlhJ6O04DgNRel8yX7vIbaTPrjhzvmn8RcA2u_FToDKx3OFuV2_Url0Ezu_w4SSV8vJE8hrafFpCk3fwvJPo" />
+                {% elif chicken_type == 'skinless' %}
+                <img alt="{{ name }}"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy4b-wCc4kRR8eqi7ROqKJo6Q4O7GdgSBbUvWGO4Wv0UeGOzqZlEg1XGjHjyCJJbcpydU8vgBUPnjXlAxQmWPOaV_H9oxKGcYbJpQfXHy6JutB87X3zlGvj5c2T3-_hHqJlcat2O0LG4FpGyarN_EZSXpwODjFltuoEZOnqSawJethwASawQYb4YU3pIHn0qsszCX_gpVIviqUxl3Qj-IX7RzNS-9KvE-eGm5T79ffUqQZgixAHLgoBmzBeUS4WM-8BSu42QjUIk8" />
+                {% else %}
+                <img alt="{{ name }}"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7mBnZMaULbFI_bQVNj69CeLIitDv1AZQyIwes2g8e8RcU0bDyiO5VQTGSpLOnOfwLAA22RcYxJLtTCol80qzPap903wxVXZSMCWgdtXUilQ7U9KtCMgBq0iuOArEJJT21SxxzE-SSSyWLk1kmM4zDSIfQbyEFtJIgodauwsG2v8R19tHXLwdADRJvERkXl2KzcXlC7fHVzlFayykTCcOUngImYrfgvyL63_9izdxLTxuxdvFqiCk7WW_G2RfRumXSSDO6CszrM3Y" />
+                {% endif %}
+            </div>
+            <!-- Back Button Floating -->
+            <a href="{{ url_for('menu') }}"
+                class="absolute top-6 left-6 bg-surface-container-lowest/90 backdrop-blur px-4 py-2 rounded-full flex items-center gap-2 text-primary font-semibold text-sm shadow-sm transition-transform active:scale-95">
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+                Back to Menu
+            </a>>
+        </section>
+        <!-- Product Content -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div class="space-y-6">
+                <div class="space-y-2">
+                    <span class="text-secondary font-label font-bold tracking-widest text-xs uppercase">Premium
+                        Selection</span>
+                    <h1 class="font-newsreader text-5xl font-bold text-primary tracking-tight leading-none">{{ name }}
+                    </h1>
+                </div>
+                {% if chicken_type == 'country' %}
+                <p class="text-on-surface-variant font-body leading-relaxed text-lg">
+                    Robust texture and deep, earthy flavors. Free-roaming birds raised slowly on open pastures for a
+                    truly traditional taste.
+                </p>
+                {% elif chicken_type == 'skinless' %}
+                <p class="text-on-surface-variant font-body leading-relaxed text-lg">
+                    Pre-trimmed and ready for your recipes. High-protein, low-fat cuts processed with precision for
+                    absolute freshness.
+                </p>
+                {% else %}
+                <p class="text-on-surface-variant font-body leading-relaxed text-lg">
+                    Slow-raised on our organic partner farms, our broiler chickens are known for their tender texture
+                    and rich, natural flavor. Perfect for roasting, grilling, or traditional slow-cooking.
+                </p>
+                {% endif %}
+
+                <div class="flex flex-wrap gap-3">
+                    <div
+                        class="px-4 py-2 bg-surface-container rounded-full flex items-center gap-2 text-sm font-medium">
+                        <span class="material-symbols-outlined text-[18px] text-on-primary-container"
+                            data-icon="eco">eco</span>
+                        100% Organic
+                    </div>
+                    <div
+                        class="px-4 py-2 bg-surface-container rounded-full flex items-center gap-2 text-sm font-medium">
+                        <span class="material-symbols-outlined text-[18px] text-on-primary-container"
+                            data-icon="inventory_2">inventory_2</span>
+                        Vacuum Packed
+                    </div>
+                </div>
+            </div>
+            <!-- Pricing & Quantity Card -->
+            <form action="{{ url_for('address') }}" method="POST">
+                <div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm space-y-8 border-t-4 border-secondary">
+                    <div class="flex justify-between items-end">
+                        <div class="space-y-1">
+                            <span class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Price
+                                per KG</span>
+                            <div class="font-newsreader text-4xl font-extrabold text-primary">₹{{ price }}.00</div>
+                        </div>
+                        <div class="text-right">
+                            <span
+                                class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Availability</span>
+                            <div class="text-[#2b5008] font-bold">In Stock</div>
+                        </div>
+                    </div>
+                    <!-- Modern Quantity Selector -->
+                    <div class="space-y-4">
+                        <label class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Select
+                            Quantity</label>
+                        <div class="flex items-center justify-between bg-surface-container-low p-2 rounded-xl">
+                            <button type="button" id="btn-minus"
+                                class="w-14 h-14 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all active:scale-90">
+                                <span class="material-symbols-outlined" data-icon="remove">remove</span>
+                            </button>
+                            <div class="flex items-baseline gap-2">
+                                <input type="number" id="qty-input" name="quantity" value="1.0" min="0.5" step="0.5"
+                                    class="bg-transparent text-3xl font-bold font-newsreader text-center w-20 border-none outline-none ring-0 p-0 focus:ring-0">
+                                <span class="text-on-surface-variant font-semibold">kg</span>
+                            </div>
+                            <button type="button" id="btn-plus"
+                                class="w-14 h-14 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm hover:opacity-90 transition-all active:scale-90">
+                                <span class="material-symbols-outlined" data-icon="add">add</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+                        <span class="text-primary font-bold text-xl">Total Price</span>
+                        <span id="total-price-display"
+                            class="font-newsreader text-3xl font-extrabold text-secondary">₹{{ price }}.00</span>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-primary text-on-primary py-5 rounded-xl font-bold text-lg tracking-wide hover:opacity-90 transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+                        Confirm Order
+                        <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+        <!-- Asymmetric Detail Section -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 py-12">
+            <div
+                class="md:col-span-2 bg-primary-container p-10 rounded-xl text-on-primary-container flex flex-col justify-center space-y-4">
+                <h3 class="font-newsreader text-3xl italic">The Epicurean Standard</h3>
+                <p class="text-on-primary-container/80 leading-relaxed font-body">
+                    Every bird is tracked from hatchery to harvest, ensuring zero antibiotics and a stress-free
+                    environment. This dedication to welfare results in superior marbling and unmatched tenderness for
+                    your culinary creations.
+                </p>
+            </div>
+            <div class="relative rounded-xl overflow-hidden aspect-square">
+                <img alt="Artisanal Farm Setting" class="w-full h-full object-cover"
+                    data-alt="Sun-drenched organic farm landscape with rolling green hills and traditional wooden farm structures at dawn"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx_uoFTl4yEfXo5amBaaGG7isB4fYmp2kwTDzvgHv4RerllSd748cP7NqOmtihyVOge3RPC8o132BVRpE5Vp4PPrPsGtUvq1As_FUnmPb_Uck2u18h2_m2qXbFgpHFEyhcWDvsw_l6TTwdrcnztc_V1_Fmx7f9G9XDMt36d2lzm6WpLEqswyqOsmFunpQRoXKOBH4Q4ULZCTF6oYJUdJvRuWTADR_oRhe-k9gL4e5ogWZv_H9enMkTMVtppmIUf7Rk_rjVT8tPCpE" />
+                <div class="absolute inset-0 bg-secondary/20 mix-blend-multiply"></div>
+                <div
+                    class="absolute bottom-4 left-4 right-4 bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20">
+                    <p class="text-white text-xs font-bold uppercase tracking-widest">Sourced Locally</p>
+                    <p class="text-white font-newsreader text-lg">Green Valley Farms</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#f9f9f8]/90 dark:bg-[#061b0e]/90 backdrop-blur-md rounded-t-[2rem] z-50 shadow-[0_-4px_20px_rgba(6,27,14,0.05)]">
+        <a href="{{ url_for('home') }}"
+            class="flex flex-col items-center justify-center text-[#061b0e]/40 dark:text-[#f9f9f8]/40 hover:text-[#a23f00] transition-colors">
+            <span class="material-symbols-outlined" data-icon="home">home</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Home</span>
+        </a>
+        <a href="{{ url_for('menu') }}"
+            class="flex flex-col items-center justify-center text-[#061b0e]/40 dark:text-[#f9f9f8]/40 hover:text-[#a23f00] transition-colors">
+            <span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Menu</span>
+        </a>
+        <!-- Active State for Cart as we are in Product Context -->
+        <a href="{{ url_for('order') }}"
+            class="flex flex-col items-center justify-center text-[#a23f00] bg-[#a23f00]/5 rounded-full px-4 py-1">
+            <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Cart</span>
+        </a>
+        <a href="{{ url_for('admin_login') }}"
+            class="flex flex-col items-center justify-center text-[#061b0e]/40 dark:text-[#f9f9f8]/40 hover:text-[#a23f00] transition-colors">
+            <span class="material-symbols-outlined" data-icon="person">person</span>
+            <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Account</span>
+        </a>
+    </nav>
+
+    <script>
+        const pricePerKg = parseFloat("{{ price }}");
+        const inputQty = document.getElementById('qty-input');
+        const displayTotal = document.getElementById('total-price-display');
+        const btnMinus = document.getElementById('btn-minus');
+        const btnPlus = document.getElementById('btn-plus');
+
+        function updateTotal() {
+            let q = parseFloat(inputQty.value) || 0;
+            if (q < 0.5) { q = 0.5; inputQty.value = 0.5; }
+            const total = (pricePerKg * q).toFixed(2);
+            displayTotal.innerText = '₹' + parseFloat(total).toLocaleString('en-IN') + '.00';
+        }
+
+        btnMinus.addEventListener('click', () => {
+            let q = parseFloat(inputQty.value) || 0;
+            if (q > 0.5) {
+                inputQty.value = (q - 0.5).toFixed(1);
+                updateTotal();
+            }
+        });
+
+        btnPlus.addEventListener('click', () => {
+            let q = parseFloat(inputQty.value) || 0;
+            inputQty.value = (q + 0.5).toFixed(1);
+            updateTotal();
+        });
+
+        inputQty.addEventListener('input', updateTotal);
+        updateTotal();
+    </script>
+</body>
+
+</html>
